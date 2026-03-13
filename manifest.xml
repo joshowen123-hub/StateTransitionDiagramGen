@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp
+    xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+    xsi:type="TaskPaneApp">
+
+    <Id>3f8a2e1c-7b4d-4f9a-bc12-d5e6f7890123</Id>
+    <Version>1.0.0.0</Version>
+    <ProviderName>Internal</ProviderName>
+    <DefaultLocale>en-US</DefaultLocale>
+    <DisplayName DefaultValue="State Transition Diagram Generator"/>
+    <Description DefaultValue="Generate state transition diagrams from an Excel template directly into PowerPoint with live connectors."/>
+    <IconUrl DefaultValue="https://joshowen123-hub.github.io/StateTransitionDiagramGen/icon32.png"/>
+    <HighResolutionIconUrl DefaultValue="https://joshowen123-hub.github.io/StateTransitionDiagramGen/icon80.png"/>
+    <SupportUrl DefaultValue="https://joshowen123-hub.github.io/StateTransitionDiagramGen"/>
+
+    <AppDomains>
+        <AppDomain>https://joshowen123-hub.github.io/StateTransitionDiagramGen</AppDomain>
+    </AppDomains>
+
+    <Hosts>
+        <Host Name="Presentation"/>
+    </Hosts>
+
+    <Requirements>
+        <Sets DefaultMinVersion="1.1">
+            <Set Name="PowerPointApi" MinVersion="1.5"/>
+        </Sets>
+    </Requirements>
+
+    <DefaultSettings>
+        <SourceLocation DefaultValue="https://joshowen123-hub.github.io/StateTransitionDiagramGen/taskpane.html"/>
+    </DefaultSettings>
+
+    <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

@@ -1,0 +1,13 @@
+{
+    "name": "state-transition-addin",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.mjs",
+        "dev":   "node build.mjs --watch"
+    },
+    "devDependencies": {
+        "@types/office-js": "^1.0.356"
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <title>State Transition Diagram Generator</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa; color: #212529; height: 100vh;
+        }
+        header { background: #1F3864; color: #fff; padding: 14px 16px; }
+        header h1 { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+        header p  { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+        main { padding: 16px; }
+
+        .drop-zone {
+            border: 2px dashed #ced4da; border-radius: 8px; padding: 28px 16px;
+            text-align: center; cursor: pointer; background: #fff;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .drop-zone:hover, .drop-zone.drag-over { border-color: #1F3864; background: #eef1f7; }
+        .drop-zone svg { display: block; margin: 0 auto 10px; opacity: 0.4; }
+        .drop-zone .label    { font-size: 13px; color: #495057; }
+        .drop-zone .sublabel { font-size: 11px; color: #adb5bd; margin-top: 4px; }
+        .drop-zone.has-file .label { color: #1F3864; font-weight: 600; }
+        .drop-zone.has-file svg { opacity: 0.8; }
+        #file-input { display: none; }
+
+        #generate-btn {
+            display: block; width: 100%; margin-top: 12px; padding: 10px;
+            background: #1F3864; color: #fff; border: none; border-radius: 6px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: background 0.15s;
+        }
+        #generate-btn:hover:not(:disabled) { background: #162a4a; }
+        #generate-btn:disabled { background: #adb5bd; cursor: not-allowed; }
+
+        #status { margin-top: 12px; font-size: 12px; min-height: 18px; }
+        #status.error   { color: #c0392b; }
+        #status.success { color: #1a6b3c; }
+        #status.info    { color: #555; }
+
+        #log {
+            display: none; margin-top: 10px; background: #fff;
+            border: 1px solid #dee2e6; border-radius: 6px;
+            padding: 8px 10px; font-size: 11px; color: #495057;
+            line-height: 1.6; max-height: 120px; overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>State Transition Diagram Generator</h1>
+        <p>Excel → PowerPoint (live connectors)</p>
+    </header>
+    <main>
+        <div class="drop-zone" id="drop-zone">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <polyline points="9 15 12 12 15 15"/>
+            </svg>
+            <div class="label" id="drop-label">Click or drag an Excel file here</div>
+            <div class="sublabel">.xlsx files only</div>
+        </div>
+        <input type="file" id="file-input" accept=".xlsx">
+        <button id="generate-btn" disabled>Generate diagram</button>
+        <div id="status"></div>
+        <div id="log"></div>
+    </main>
+    <script src="dist/taskpane.js"></script>
+</body>
+</html>
